@@ -113,12 +113,16 @@ private:
 	void ApplyAimOffset(FPoseContext& Output) const;
 	void ApplySlots(FPoseContext& Output) const;
 	void StripRootMotion(FPoseContext& Output) const;
+	/** Bone weights and root-motion indices for the current set's bone names (the set can override the node's). */
+	void RebuildBoneCache(const FBoneContainer& Bones);
 
 	static bool SamplePose(FPoseContext& Output, const UAnimSequence* Seq, float Time, bool bLoop);
 	static void SampleBlend(FPoseContext& Output, const UAnimSequence* A, float TimeA, bool bLoopA, const UAnimSequence* B, float TimeB, bool bLoopB, float BAlpha);
 
 	// Inputs copied from the anim instance each update
 	TObjectPtr<UZL_DeadlockAnimSet> Set = nullptr;
+	/** The set the bone cache was built for: a different set may name different bones. */
+	TObjectPtr<UZL_DeadlockAnimSet> BoneCacheSet = nullptr;
 	FZLDeadlockAnimState State;
 	float DeltaTime = 0.f;
 

@@ -59,6 +59,10 @@ namespace ZerolockGameplayTagsForBinding
 	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_COOLDOWN_TEMPEST_SIDESTEP)
 	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_COOLDOWN_TEMPEST_SETTINGAPICK)
 	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_COOLDOWN_TEMPEST_IAMNUMBER10)
+	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_COOLDOWN_PATCH_PACKETLOSS)
+	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_COOLDOWN_PATCH_STACKOVERFLOW)
+	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_COOLDOWN_PATCH_ROLLBACK)
+	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_COOLDOWN_PATCH_BLUESCREEN)
 
 	// Hero kit (HeroKit/). Immortal: hero damage never takes the hero below 1 health. IgnoreBarrier: on the attacker, its
 	// damage skips the target's combat barrier.
@@ -68,6 +72,7 @@ namespace ZerolockGameplayTagsForBinding
 	// instigator by UBaseCharAbilitySystemComponent::DebuffStacks (GAS/ZL_DebuffStacks.h).
 	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_DEBUFFSTACK)
 	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_DEBUFFSTACK_FROST)
+	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_DEBUFFSTACK_GLITCHED)
 
 	/** Cooldown of the active item on each key. The cooldown stays with the key, so an upgrade keeps it; selling clears it. */
 	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_COOLDOWN_ITEM_SLOT_1)
@@ -84,6 +89,8 @@ namespace ZerolockGameplayTagsForBinding
 	/** Encased in Viscous's Cube (UZL_Viscous_CubeEffect): no own abilities (UBaseGameplayAbility::CanActivateAbility, event-triggered
 	 * ones still run), no own movement input, Mover in the Cubed mode (pushes are impulses), jump asks the server to escape. Also the HUD status bar's tag. */
 	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_STATUS_CUBED)
+	/** Label-only status for the HUD bar of Patch's Blue Screen stun (the stun itself is the item Stun status). */
+	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_STATUS_BLUESCREEN)
 
 	/** Viscous is a Goo Ball (UZL_Viscous_GooBall's ActivationOwnedTags, predicted): Mover GooBall mode + sphere capsule, no weapon. */
 	ZEROLOCK_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_STATUS_GOOBALL)

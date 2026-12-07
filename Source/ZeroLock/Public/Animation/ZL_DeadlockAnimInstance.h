@@ -174,6 +174,8 @@ protected:
 private:
 	void ResolveAnimSet();
 	float MeasureCycleSpeed(const FZLDirectionalAnims& Cycle) const;
+	/** The active set's RootMotionBone, else RootMotionBoneName. */
+	FName GetRootMotionBoneName() const;
 	float MeasureSlideLandTime(const UAnimSequence* Seq) const;
 
 	UPROPERTY(Transient)

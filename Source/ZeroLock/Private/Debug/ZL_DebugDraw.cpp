@@ -66,3 +66,23 @@ void ZLDebugDraw::Cone(const UWorld* World, const FVector& Origin, const FVector
 	});
 #endif
 }
+
+void ZLDebugDraw::Line(const UWorld* World, const FVector& Start, const FVector& End, const FColor& Color, float LifeTime, float Thickness)
+{
+#if ENABLE_DRAW_DEBUG
+	ForEachDebugWorld(World, [&](const UWorld* W)
+	{
+		DrawDebugLine(W, Start, End, Color, false, LifeTime, 0, Thickness);
+	});
+#endif
+}
+
+void ZLDebugDraw::String(const UWorld* World, const FVector& Location, const FString& Text, const FColor& Color, float LifeTime)
+{
+#if ENABLE_DRAW_DEBUG
+	ForEachDebugWorld(World, [&](const UWorld* W)
+	{
+		DrawDebugString(const_cast<UWorld*>(W), Location, Text, nullptr, Color, LifeTime, true, 1.2f);
+	});
+#endif
+}

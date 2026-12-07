@@ -8,6 +8,8 @@
 
 class UAnimSequence;
 class UAnimMontage;
+class UGameplayAbility;
+class AActor;
 
 /** Eight-way locomotion cycle, clockwise from forward. A missing direction falls back to the nearest one that exists. */
 USTRUCT(BlueprintType)
@@ -48,6 +50,8 @@ struct ZEROLOCK_API FZLDirectionalAnims
 
 	/** Get(), or the closest direction that has a clip. */
 	UAnimSequence* GetWithFallback(int32 Index) const;
+	/** N, E, S, W set and no diagonals: blend over 90-degree sectors. */
+	bool IsFourWay() const;
 
 	bool HasAny() const;
 };
@@ -224,6 +228,19 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon")
 	TObjectPtr<UAnimMontage> ShootMontage;
 
+	/** Ability cast animations by key (an ability with no montage of its own plays AbilityMontages[its key]), so the
+	 * hero's anim set carries them and the ability BPs stay shared. Patch's keys: PacketLoss, Rollback, StackOverflow,
+	 * BlueScreen. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Abilities")
+	TMap<FName, TObjectPtr<UAnimMontage>> AbilityMontages;
+
+	/** Override if set, else the hero's (AZeroLockCharacter::DeadlockAnimSet) AbilityMontages[Key]. */
+	static UAnimMontage* FindAbilityMontage(const AActor* Hero, UAnimMontage* Override, FName Key);
+
+	/** Plays FindAbilityMontage on the ability's ASC (predicted on the owner, replicated to the others by GAS; keeps
+	 * playing after an instant ability ends). False when there is none. */
+	static bool PlayAbilityMontage(UGameplayAbility* Ability, UAnimMontage* Override, FName Key, float Rate = 1.f);
+
 	// --- Status ---
 	/** Optional intro played once when the stun starts, then StunLoop. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Status")
@@ -294,4 +311,22 @@ public:
 	/** Camera pitch (degrees) that maps to the full Up/Down aim pose. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tuning", meta = (ClampMin = "1"))
 	float MaxAimPitch = 80.f;
+
+	// ---- Bones: for skeletons that aren't Deadlock's (a hero retargeted onto its own rig). None = the Deadlock name. ----
+
+	/** UpperBody montage slot affects this bone and its children (Deadlock: spine_1). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Bones")
+	FName UpperBodyRootBone;
+
+	/** Aim offset affects this bone and its children (Deadlock: spine_0). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Bones")
+	FName AimRootBone;
+
+	/** Bone whose travel is the clip's root motion; stripped from the pose and measured for cycle speed (Deadlock: root_motion). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Bones")
+	FName RootMotionBone;
+
+	/** Used to find SlideStart's landing frame (Deadlock: pelvis). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Bones")
+	FName PelvisBone;
 };

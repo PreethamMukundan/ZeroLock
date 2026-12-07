@@ -17,4 +17,7 @@ namespace ZLDebugDraw
 	ZEROLOCK_API void Capsule(const UWorld* World, const FVector& Center, float HalfHeight, float Radius, const FColor& Color, float LifeTime);
 	ZEROLOCK_API void Cone(const UWorld* World, const FVector& Origin, const FVector& Direction, float Length, float AngleWidthRad, float AngleHeightRad,
 		const FColor& Color, float LifeTime, int32 NumSides = 16);
+	ZEROLOCK_API void Line(const UWorld* World, const FVector& Start, const FVector& End, const FColor& Color, float LifeTime, float Thickness = 2.0f);
+	/** Text floating in the world at Location. */
+	ZEROLOCK_API void String(const UWorld* World, const FVector& Location, const FString& Text, const FColor& Color, float LifeTime);
 }

@@ -32,6 +32,7 @@ namespace ZerolockGameplayTagsForBinding
 	UE_DEFINE_GAMEPLAY_TAG(TAG_STATUS_IMMORTAL, "Zerolock.Status.Immortal");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_DEBUFFSTACK, "Zerolock.DebuffStack");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_DEBUFFSTACK_FROST, "Zerolock.DebuffStack.Frost");
+	UE_DEFINE_GAMEPLAY_TAG(TAG_DEBUFFSTACK_GLITCHED, "Zerolock.DebuffStack.Glitched");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_STATUS_IGNORE_BARRIER, "Zerolock.Status.IgnoreBarrier");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_KAIKOA_SHARKSHARKSHARK, "ZerolockAbilities.Cooldown.KaiKoa.SharkSharkShark");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_KAIKOA_TSUNAMIFIST, "ZerolockAbilities.Cooldown.KaiKoa.TsunamiFist");
@@ -41,11 +42,16 @@ namespace ZerolockGameplayTagsForBinding
 	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_TEMPEST_SIDESTEP, "ZerolockAbilities.Cooldown.Tempest.SideStep");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_TEMPEST_SETTINGAPICK, "ZerolockAbilities.Cooldown.Tempest.SettingAPick");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_TEMPEST_IAMNUMBER10, "ZerolockAbilities.Cooldown.Tempest.IAmNumber10");
+	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_PATCH_PACKETLOSS, "ZerolockAbilities.Cooldown.Patch.PacketLoss");
+	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_PATCH_STACKOVERFLOW, "ZerolockAbilities.Cooldown.Patch.StackOverflow");
+	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_PATCH_ROLLBACK, "ZerolockAbilities.Cooldown.Patch.Rollback");
+	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_PATCH_BLUESCREEN, "ZerolockAbilities.Cooldown.Patch.BlueScreen");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_ITEM_SLOT_1, "ZerolockAbilities.Cooldown.Item.Slot1");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_ITEM_SLOT_2, "ZerolockAbilities.Cooldown.Item.Slot2");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_ITEM_SLOT_3, "ZerolockAbilities.Cooldown.Item.Slot3");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_COOLDOWN_ITEM_SLOT_4, "ZerolockAbilities.Cooldown.Item.Slot4");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_STATUS_CUBED, "Zerolock.Status.Cubed");
+	UE_DEFINE_GAMEPLAY_TAG(TAG_STATUS_BLUESCREEN, "Zerolock.Status.BlueScreen");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_STATUS_GOOBALL, "Zerolock.Status.GooBall");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_STATUS_FLOATING, "Zerolock.Status.Floating");
 	UE_DEFINE_GAMEPLAY_TAG(TAG_STATUS_CHANNELING, "Zerolock.Status.Channeling");

@@ -126,7 +126,16 @@ void FAnimNode_ZLDeadlockHero::CacheBones_AnyThread(const FAnimationCacheBonesCo
 {
 	FAnimNode_Base::CacheBones_AnyThread(Context);
 
-	const FBoneContainer& Bones = Context.AnimInstanceProxy->GetRequiredBones();
+	RebuildBoneCache(Context.AnimInstanceProxy->GetRequiredBones());
+}
+
+void FAnimNode_ZLDeadlockHero::RebuildBoneCache(const FBoneContainer& Bones)
+{
+	BoneCacheSet = Set;
+	auto Pick = [](FName Override, FName Default) { return Override.IsNone() ? Default : Override; };
+	const FName UpperBodyBone = Pick(Set ? Set->UpperBodyRootBone : NAME_None, UpperBodyRootBone);
+	const FName AimBone = Pick(Set ? Set->AimRootBone : NAME_None, AimRootBone);
+	const FName MotionBone = Pick(Set ? Set->RootMotionBone : NAME_None, RootMotionBone);
 	const int32 NumBones = Bones.GetCompactPoseNumBones();
 
 	auto FindBone = [&Bones](FName Name)
@@ -159,10 +168,10 @@ void FAnimNode_ZLDeadlockHero::CacheBones_AnyThread(const FAnimationCacheBonesCo
 		}
 	};
 
-	BuildBranchWeights(UpperBodyRootBone, UpperBodyBoneWeights);
-	BuildBranchWeights(AimRootBone, AimBoneWeights);
+	BuildBranchWeights(UpperBodyBone, UpperBodyBoneWeights);
+	BuildBranchWeights(AimBone, AimBoneWeights);
 
-	RootMotionIndex = FindBone(RootMotionBone);
+	RootMotionIndex = FindBone(MotionBone);
 	RootSiblings.Reset();
 	if (RootMotionIndex.IsValid())
 	{
@@ -324,6 +333,10 @@ void FAnimNode_ZLDeadlockHero::Update_AnyThread(const FAnimationUpdateContext& C
 		State = Instance->State;
 	}
 	Set = AnimSetOverride ? AnimSetOverride.Get() : (Instance ? Instance->GetActiveAnimSet() : nullptr);
+	if (Set != BoneCacheSet)
+	{
+		RebuildBoneCache(Context.AnimInstanceProxy->GetRequiredBones());
+	}
 
 	if (Set)
 	{
@@ -550,13 +563,16 @@ void FAnimNode_ZLDeadlockHero::SampleBlend(FPoseContext& Output, const UAnimSequ
 
 void FAnimNode_ZLDeadlockHero::EvaluateLocomotion(FPoseContext& Output, UAnimSequence* Idle, const FZLDirectionalAnims& Cycle, float IdleTime) const
 {
-	// Pick the two direction clips either side of the move direction (0 = forward, clockwise).
+	// Pick the two direction clips either side of the move direction (0 = forward, clockwise). A 4-way cycle (no
+	// diagonals, e.g. Paragon jogs) blends over 90-degree sectors; the 8-way fallback would play pure forward at 45.
 	const float Angle = FMath::RadiansToDegrees(FMath::Atan2(MoveDir.Y, MoveDir.X));
-	const float Sector = FMath::Fmod(Angle / 45.f + 8.f, 8.f);
-	const int32 Index = FMath::FloorToInt(Sector);
-	const float Alpha = Sector - Index;
-	const UAnimSequence* DirA = Cycle.GetWithFallback(Index);
-	const UAnimSequence* DirB = Cycle.GetWithFallback(Index + 1);
+	const int32 Step = Cycle.IsFourWay() ? 2 : 1;
+	const float SectorSize = 45.f * Step;
+	const float Sector = FMath::Fmod(Angle / SectorSize + 8.f / Step, 8.f / Step);
+	const int32 SectorIndex = FMath::FloorToInt(Sector);
+	const float Alpha = Sector - SectorIndex;
+	const UAnimSequence* DirA = Cycle.GetWithFallback(SectorIndex * Step);
+	const UAnimSequence* DirB = Cycle.GetWithFallback((SectorIndex + 1) * Step);
 
 	if (MoveAlpha < 0.01f || !DirA)
 	{

@@ -63,12 +63,12 @@ float UZL_DeadlockAnimInstance::MeasureSlideLandTime(const UAnimSequence* Seq) c
 		return 0.f;
 	}
 	const FReferenceSkeleton& RefSkeleton = Seq->GetSkeleton()->GetReferenceSkeleton();
-	const int32 PelvisIndex = RefSkeleton.FindBoneIndex(PelvisBoneName);
+	const int32 PelvisIndex = RefSkeleton.FindBoneIndex(ActiveAnimSet && !ActiveAnimSet->PelvisBone.IsNone() ? ActiveAnimSet->PelvisBone : PelvisBoneName);
 	if (PelvisIndex == INDEX_NONE)
 	{
 		return 0.f;
 	}
-	const int32 RootMotionIndex = RefSkeleton.FindBoneIndex(RootMotionBoneName);
+	const int32 RootMotionIndex = RefSkeleton.FindBoneIndex(GetRootMotionBoneName());
 
 	auto ComponentHeight = [&](int32 BoneIndex, double Time)
 	{
@@ -103,6 +103,11 @@ float UZL_DeadlockAnimInstance::MeasureSlideLandTime(const UAnimSequence* Seq) c
 	return static_cast<float>(BestTime);
 }
 
+FName UZL_DeadlockAnimInstance::GetRootMotionBoneName() const
+{
+	return ActiveAnimSet && !ActiveAnimSet->RootMotionBone.IsNone() ? ActiveAnimSet->RootMotionBone : RootMotionBoneName;
+}
+
 float UZL_DeadlockAnimInstance::MeasureCycleSpeed(const FZLDirectionalAnims& Cycle) const
 {
 	// Deadlock bakes forward motion into the root_motion bone for some cycles; others are authored in place.
@@ -111,7 +116,7 @@ float UZL_DeadlockAnimInstance::MeasureCycleSpeed(const FZLDirectionalAnims& Cyc
 	{
 		return 0.f;
 	}
-	const int32 BoneIndex = Seq->GetSkeleton()->GetReferenceSkeleton().FindBoneIndex(RootMotionBoneName);
+	const int32 BoneIndex = Seq->GetSkeleton()->GetReferenceSkeleton().FindBoneIndex(GetRootMotionBoneName());
 	if (BoneIndex == INDEX_NONE)
 	{
 		return 0.f;

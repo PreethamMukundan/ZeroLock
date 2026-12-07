@@ -6,6 +6,7 @@
 #include "GameplayCueNotify_Actor.h"
 #include "GameplayCueNotify_Static.h"
 #include "GameplayTagContainer.h"
+#include "HeroKit/ZL_GlitchBlocks.h"
 #include "ZL_KitCue.generated.h"
 
 class AActor;
@@ -95,8 +96,19 @@ struct ZEROLOCK_API FZL_KitCueVisual
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FName RadiusParameter = TEXT("Radius");
 
+	/** Procedural glitch blocks (AZL_GlitchBlocks) spawned alongside the Niagara system. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FZL_GlitchBlocksSettings Glitch;
+
+	/** Loops only: stay where the cue was played (its Location) instead of following the hero it's on. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bStayAtCueLocation = false;
+
 	/** Spawns the system (and plays the sound) for this cue. Returns the component or null. */
 	UNiagaraComponent* Spawn(AActor* Target, const FGameplayCueParameters& Parameters) const;
+
+	/** Spawns Glitch (if enabled) where Spawn would put the system. */
+	AZL_GlitchBlocks* SpawnGlitch(AActor* Target, const FGameplayCueParameters& Parameters) const;
 };
 
 /** One-shot hero kit effect: ExecuteGameplayCue with its tag spawns Visual. Make a BP child per effect, set its tag. */
@@ -130,4 +142,6 @@ public:
 private:
 	UPROPERTY(Transient)
 	TObjectPtr<UNiagaraComponent> Spawned;
+
+	TWeakObjectPtr<AZL_GlitchBlocks> SpawnedGlitch;
 };
